@@ -52,15 +52,24 @@ export function TopBar({
   }, [menuOpen]);
 
   return (
-    <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm transition-colors duration-200">
+    <header className="relative z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-colors duration-200">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3 sm:px-6">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Brand wordmark + bold student attribution */}
         <button
           type="button"
           onClick={() => onSelectView('marketplace')}
-          className="font-display text-lg font-bold tracking-tight text-[var(--text-main)] hover:text-[var(--accent-fg)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-fg)] whitespace-nowrap shrink-0 cursor-pointer"
+          className="group min-w-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-fg)] cursor-pointer"
         >
-          SkillSwap
+          <span className="block font-display text-lg font-bold leading-tight tracking-tight text-[var(--text-main)] group-hover:text-[var(--accent-fg)]">
+            SkillSwap
+          </span>
+          <span className="mt-0.5 block text-[11px] sm:text-xs font-bold leading-tight text-[var(--text-main)]">
+            Sachin Kumar Sharma{' '}
+            <span className="text-[var(--text-muted)] font-normal">·</span>{' '}
+            <span className="font-mono font-extrabold text-[var(--accent-fg)]">
+              2601030023
+            </span>
+          </span>
         </button>
 
         {/* Zone 2: 4 single-line text navigation links */}
@@ -86,7 +95,7 @@ export function TopBar({
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-[var(--accent-fg)]"
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[var(--accent-fg)]"
                   />
                 )}
               </button>
@@ -125,7 +134,7 @@ export function TopBar({
             <div
               role="listbox"
               aria-label="Demo members"
-              className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 shadow-xl"
+              className="absolute right-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 shadow-xl"
             >
               <p className="px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-muted)]">
                 Switch active member

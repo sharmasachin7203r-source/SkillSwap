@@ -243,9 +243,11 @@ export default function App() {
 
       <WorkspaceStrip
         member={activeMember}
+        members={state.members}
         balance={balance}
         activeBookingsCount={activeBookingsCount}
         themeMode={themeMode}
+        onSwitchMember={handleSwitchMember}
         onChangeTheme={setThemeMode}
         onResetDemo={handleResetDemo}
       />
@@ -310,8 +312,14 @@ export default function App() {
           <span>
             SkillSwap · Peer Skill Exchange &amp; Time-Credit Platform
           </span>
-          <span className="font-mono">
-            Sachin Kumar Sharma · Roll No: 2601030023 · LocalStorage Persistent Demo
+          <span className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+            Sachin Kumar Sharma ·{' '}
+            <span className="font-mono font-extrabold text-[var(--accent-fg)]">
+              Roll No: 2601030023
+            </span>{' '}
+            <span className="font-normal text-[var(--text-muted)]">
+              · LocalStorage Persistent Demo
+            </span>
           </span>
         </div>
       </footer>

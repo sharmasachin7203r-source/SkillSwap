@@ -159,16 +159,21 @@ export function MarketplaceView({
         <div className="grid items-stretch lg:grid-cols-12">
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div>
-              <p className="text-sm font-medium text-[var(--accent-fg)]">
-                Peer Skill Exchange &amp; Time-Credit Platform ·{' '}
-                <span className="font-semibold text-[var(--text-main)]">
-                  Sachin Kumar Sharma
-                </span>{' '}
-                · Roll No:{' '}
-                <span className="font-mono font-semibold text-[var(--text-main)]">
-                  2601030023
-                </span>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-fg)]">
+                Peer Skill Exchange &amp; Time-Credit Platform
               </p>
+
+              <div className="mt-2.5 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-r-lg border-l-4 border-[var(--accent-fg)] bg-[var(--accent-soft-bg)] px-3.5 py-2">
+                <span className="text-sm sm:text-base font-extrabold tracking-tight text-[var(--text-main)]">
+                  Sachin Kumar Sharma
+                </span>
+                <span aria-hidden="true" className="text-[var(--text-muted)]">
+                  ·
+                </span>
+                <span className="font-mono text-sm sm:text-base font-extrabold text-[var(--accent-fg)]">
+                  Roll No: 2601030023
+                </span>
+              </div>
 
               <h1 className="mt-3 max-w-2xl text-balance font-display text-3xl font-bold tracking-[-0.02em] text-[var(--text-main)] sm:text-4xl">
                 Trade hours of practical expertise, reconciled credit by credit.

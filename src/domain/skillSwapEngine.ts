@@ -1,4 +1,4 @@
-import { createSeedState, STARTING_CREDITS } from './seedData';
+import { createSeedState, DEMO_MEMBERS, STARTING_CREDITS } from './seedData';
 import type {
   Booking,
   CreateOfferInput,
@@ -54,6 +54,13 @@ export function loadStore(): StoreState {
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
       if (isValidStoreShape(parsed)) {
+        const existingIds = new Set(parsed.members.map((m) => m.id));
+        const missingMembers = DEMO_MEMBERS.filter(
+          (m) => !existingIds.has(m.id)
+        );
+        if (missingMembers.length > 0) {
+          parsed.members = [...parsed.members, ...missingMembers];
+        }
         const hasSelected = parsed.members.some(
           (m) => m.id === parsed.selectedMemberId
         );
